@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Célula Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="container" id="app-content">
+        <header class="main-header">
+            <div class="logo-section">
+                <label for="logo-upload" class="logo-label">
+                    <img id="logo-preview" src="https://via.placeholder.com/100?text=LOGO" alt="Logo">
+                    <span>Alterar Logo</span>
+                </label>
+                <input type="file" id="logo-upload" accept="image/*" hidden>
+            </div>
+            <div class="header-inputs">
+                <input type="text" id="nome-igreja" placeholder="Nome da Igreja" class="input-header">
+                <input type="text" id="nome-grupo" placeholder="Nome da Célula/Grupo" class="input-header subtitle">
+            </div>
+        </header>
+
+        <main>
+            <section class="card">
+                <h3>👥 Liderança</h3>
+                <div class="grid-3">
+                    <input type="text" id="lider" placeholder="Líder">
+                    <input type="text" id="vice-lider" placeholder="Vice-Líder">
+                    <input type="text" id="secretario" placeholder="Secretário">
+                </div>
+            </section>
+
+            <section class="card">
+                <h3>🏠 Detalhes da Reunião</h3>
+                <div class="grid-2">
+                    <input type="text" id="anfitriao" placeholder="Anfitrião">
+                    <input type="text" id="endereco" placeholder="Endereço Completo">
+                </div>
+                <textarea id="membros" placeholder="Lista de Membros Presentes (um por linha)" rows="4"></textarea>
+            </section>
+
+            <section class="card">
+                <h3>📖 Conteúdo Espiritual</h3>
+                <input type="text" id="tema" placeholder="Tema do Estudo">
+                <textarea id="versiculo" placeholder="Versículo Chave" rows="2"></textarea>
+            </section>
+
+           <section class="card financeiro">
+    <h3>💰 Controle Financeiro</h3>
+    <div class="grid-3">
+        <div>
+            <label>Oferta (R$)</label>
+            <input type="number" id="oferta" value="0" step="0.01">
+        </div>
+        <div>
+            <label>Taxa (%)</label> <input type="number" id="taxa" value="0" step="1">
+        </div>
+        <div class="total-box">
+            <label>Total Líquido</label>
+            <span id="total-arrecadado">R$ 0,00</span>
+        </div>
+    </div>
+</section>
+        </main>
+
+        <footer class="actions no-print">
+            <button onclick="limparDados()" class="btn-secondary">Limpar Tudo</button>
+            <button onclick="gerarPDF()" class="btn-primary">Gerar Relatório PDF</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+</body>
+</html>
