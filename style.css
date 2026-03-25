@@ -53,3 +53,32 @@ button:hover { opacity: 0.9; transform: translateY(-2px); }
 }
 
 @media print { .no-print { display: none; } }
+
+/* Garante que o container de total fique bem visível na tela */
+.total-box {
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Estilo para labels pequenos em cima dos inputs */
+.card label {
+    font-size: 0.85rem;
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+/* Evita que elementos de UI apareçam se alguém usar o CTRL+P do navegador */
+@media print {
+    .no-print, button, .logo-label span {
+        display: none !important;
+    }
+    body { padding: 0; background: white; }
+    .card { border: none; box-shadow: none; }
+}
+
