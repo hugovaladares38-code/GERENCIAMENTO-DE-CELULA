@@ -140,4 +140,20 @@ async function gerarPDF() {
     // Gera o PDF a partir do elemento temporário
     html2pdf().set(opt).from(areaImpressao).save();
 }
+const elemento = document.getElementById('app-content');
+    const opt = {
+        margin: [10, 10],
+        filename: `Relatorio_${nomeGrupo}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    // Esconde botões no PDF
+    document.querySelector('.no-print').style.display = 'none';
+    
+    await html2pdf().set(opt).from(elemento).save();
+    
+    // Restaura botões
+    document.querySelector('.no-print').style.display = 'flex';
 
